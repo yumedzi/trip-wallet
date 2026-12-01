@@ -1,6 +1,8 @@
+"""Small decorators that print what a function does."""
 import time
 
 def log_call(func):
+    """Print the call and its result."""
     def wrapper(*args, **kwargs):
         print(f'calling {func.__name__}{args}')
         result = func(*args, **kwargs)
@@ -9,6 +11,7 @@ def log_call(func):
     return wrapper
 
 def timed(func):
+    """Print how long the call took."""
     def wrapper(*args, **kwargs):
         start = time.perf_counter()
         result = func(*args, **kwargs)
