@@ -1,3 +1,4 @@
+"""Exchange rates: a fixed table for tests and the live Frankfurter service."""
 import requests
 
 from errors import UnknownCurrencyError, RatesUnavailableError
@@ -6,6 +7,7 @@ API_URL = 'https://api.frankfurter.dev/v1/latest'
 
 
 class FixedRates:
+    """Rates from a table we pass in; no network."""
     def __init__(self, table, base='EUR'):
         self.table = table
         self.base = base
@@ -19,6 +21,7 @@ class FixedRates:
 
 
 class FrankfurterRates:
+    """Live rates from the Frankfurter API, cached per currency."""
     def __init__(self, base='EUR'):
         self.base = base
         self.cache = {}
@@ -31,6 +34,7 @@ class FrankfurterRates:
         return self.cache[code]
 
     def fetch(self, code):
+        """Ask the API for one rate; raise if the code or the service fails."""
         params = {'base': self.base, 'symbols': code}
         try:
             response = requests.get(API_URL, params=params, timeout=5)

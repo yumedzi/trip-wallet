@@ -1,3 +1,4 @@
+"""Where expenses are kept: a base class, a memory store and a JSON file."""
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -6,6 +7,7 @@ from money import Expense
 
 
 class Storage:
+    """Base class: a child class writes load() and save()."""
     def load(self):
         raise NotImplementedError('a child class must write load()')
 
@@ -22,6 +24,7 @@ class Storage:
 
 
 class MemoryStorage(Storage):
+    """Keeps expenses in a list; handy in tests."""
     def __init__(self):
         super().__init__()
         self.expenses = []
@@ -34,6 +37,7 @@ class MemoryStorage(Storage):
 
 
 class JsonStorage(Storage):
+    """Keeps expenses in a JSON file."""
     def __init__(self, path):
         super().__init__()
         self.path = Path(path)
